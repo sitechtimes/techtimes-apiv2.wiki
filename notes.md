@@ -1,0 +1,2 @@
+- you will need to have the sitechtimes repo next to this repo's folder for proper netlify deploying
+- don't expect netlify to deploy itself with webhooks; deploying is handled locally
