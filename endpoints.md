@@ -56,7 +56,7 @@ handles unsignin, better known as logging out
 ### body
 - nothing
 ### response
-- `204` with empty object, also empties cookies
+- `204` no content
 
 ## `/auth/verify` [POST]
 handles getting a new token for email verification
