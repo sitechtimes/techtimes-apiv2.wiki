@@ -51,6 +51,9 @@ handles signin...
 - `password` trimmed, can't be empty
 ### response
 - `200` if all is well
+  - sends **user** object with select fields removed. `token` field is added, containing JWT
+  - sets cookies to same JWT with id, email, and role (expires in 6h)
+- `401` if no user with email found / bad password
 
 ## `/auth/logout` [POST]
 handles unsignin, better known as logging out
