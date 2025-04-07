@@ -29,6 +29,10 @@ NOTE: frontend displays articles in whatever order the api sends. api sends in w
 
 
 # auth
+note: if on the cms's `nuxt-3` branch, you should use the `20-uncookie-the-auth` backend branch.
+the old version uses cookie 🍪 auth, the new version uses uncookied 🍤 auth (JWTs)
+the below notes are for the old version, but i don't think much changes
+
 ## `/auth/signup` [POST]
 handles signup... doesn't handle email verification though.
 ### body
@@ -47,9 +51,6 @@ handles signin...
 - `password` trimmed, can't be empty
 ### response
 - `200` if all is well
-  - sends **user** object with select fields removed. `token` field is added, containing JWT
-  - sets cookies to same JWT with id, email, and role (expires in 6h)
-- `401` if no user with email found / bad password
 
 ## `/auth/logout` [POST]
 handles unsignin, better known as logging out
