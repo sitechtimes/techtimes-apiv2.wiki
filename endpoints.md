@@ -98,3 +98,76 @@ handles verifying after clicking link in email
 - `401` if no JWT, no user with token, or bad token (expired?)
 - `500` if the server's .env is missing `JWT_KEY`
 - `200` if all goes well, response is same as `/auth/signin`'s. user will also be verified! woohoo!
+
+# cms
+handles the article editing part
+most of the endpoints here need the user to be signed in and verified, returning `401` unauthorized if not (this `401` won't be explicitly listed below)
+## `/cms/` [GET]
+gets the user's drafts (including the ones that don't have the literal "draft" status)
+### parameters
+- needs an authorization header. that's it
+### response
+- `200` an array of the user's drafts
+- `401` if bad token
+
+## `/cms/` [POST]
+creates a new article
+### body
+- needs an authorization header. that's it
+### response
+- `201` the freshly created draft
+- `401` if bad token
+
+## `/cms/review` [GET]
+gets articles in the "review" stage
+**user must be an editor or admin**
+### body
+- needs an authorization header. that's it
+### response
+- `200` an array of articles in the "review" stage
+- `401` unauthorized if user doesn't have proper role
+
+## `/cms/ready` [GET]
+gets articles in the "ready" stage
+**user must be an admin**
+### body
+- needs an authorization header. that's it
+### response
+- `200` an array of articles in the "ready" stage
+- `401` unauthorized if user doesn't have proper role
+
+## `/cms/categories` [GET]
+gets possible categories
+### body
+- nothing. not even an authorization header; no auth for this endpoint
+### response
+- `200` an array of category titles
+
+## `/cms/force-publish` [POST]
+manually deploys a new website
+**user must be an admin**
+### body
+- needs an authorization header. that's it
+### response
+- `200` when deploying starts
+- `500` if something breaks
+
+## `/cms/:id` [GET]
+gets an article by id
+**if the user is a "writer", they will only be able to view their own articles**
+### body
+- authorization header
+### response
+- `404` if draft not found
+- `401` if the user is illegally trying to view someone else's article
+` `200` the draft
+
+## `/cms/:id/` [PUT]
+updates an article by id
+**if the user is a "writer", they will only be able to view their own articles**
+### body
+- authorization header
+### response
+- `404` if draft not found
+- `401` if the user is illegally trying to view someone else's article
+` `200` the draft
