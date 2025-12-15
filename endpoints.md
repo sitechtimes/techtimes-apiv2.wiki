@@ -189,3 +189,38 @@ publishes an article by id, **user must be an admin**
 ### response
 - `404` if draft or author not found
 - `500` if the mongodb connection fails
+
+# user
+handles user stuff (🤯) 
+all need an authorization header and will return `401` if not authorized
+## `/cms/` [GET]
+returns all non-admin users **user must be an admin**
+### parameters
+- needs an authorization header
+### response
+- `200` an array of the users
+
+## `/cms/:id` [GET]
+returns all non-admin users **user must be an admin**
+### parameters
+- needs an authorization header
+### response
+- `404` if article not found
+- `200` an array of the users
+
+## `/cms/:id` [PUT]
+allows user and admin to change profile picture, as well as admin to change a role
+### parameters
+- needs an authorization header
+### response
+- `404` if article not found
+- `401` if trying to change someone elses stuff (for non-admins) OR if trying to change ones own role
+- `200` success
+
+## `/cms/:id` [DELETE]
+allows admin to delete a user
+### parameters
+- needs an authorization header
+### response
+- `401` if unauthorized
+- `204` success
