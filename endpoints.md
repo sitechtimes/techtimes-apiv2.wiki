@@ -171,3 +171,14 @@ updates an article by id
 - `404` if draft not found
 - `401` if the user is illegally trying to view someone else's article
 ` `200` the draft
+
+
+## `/cms/:id/publish` [POST]
+publishes an article by id, **user must be an admin**
+**if the user is a "writer", they will only be able to view their own articles**
+### body
+- authorization header
+### response
+- `404` if draft or author not found
+- `500` if the mongodb connection fails
+` `200` waow
