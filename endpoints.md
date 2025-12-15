@@ -160,7 +160,7 @@ gets an article by id
 ### response
 - `404` if draft not found
 - `401` if the user is illegally trying to view someone else's article
-` `200` the draft
+- `200` the draft
 
 ## `/cms/:id/` [PUT]
 updates an article by id
@@ -170,8 +170,16 @@ updates an article by id
 ### response
 - `404` if draft not found
 - `401` if the user is illegally trying to view someone else's article
-` `200` the draft
+- `200` the draft
 
+## `/cms/:id/` [DELETE]
+deletes an article by id
+### body
+- authorization header
+### response
+- `404` if draft not found
+- `401` if the user is illegally trying to delete someone else's article
+- `204` success
 
 ## `/cms/:id/publish` [POST]
 publishes an article by id, **user must be an admin**
@@ -181,4 +189,3 @@ publishes an article by id, **user must be an admin**
 ### response
 - `404` if draft or author not found
 - `500` if the mongodb connection fails
-` `200` waow
