@@ -224,3 +224,84 @@ allows admin to delete a user
 ### response
 - `401` if unauthorized
 - `204` success
+
+# games
+wow did you know we make games :video_game: i didn't know
+
+## `/games/crosswords` [POST]
+creates crosswords
+### parameters
+- needs an authorization header
+### body
+- `title` can't be empty (str)
+- `gridSize` can't be empty (int)
+- `data` can't be empty 
+  - in the format [
+     [ a, s, d ],
+     [ a, s, d ]
+   ]
+- `clues` can't be empty
+  - number is what word (int)
+  - clue is the actual clue (str)
+  - direction is enum ( "Across" or "Vertical" )
+### response
+- `201` if created ( also returns crossword )
+- `401` if bad token ( yo chahco relogin boi )
+- `500` if failed to create crossword or any error
+
+## `/games/crosswords` [GET]
+gets most recent crossword
+### parameters
+- literally nothing
+### response
+- `200` if found crossword
+- `404` if crossword no found
+- `500` yeah the server fried
+
+## `/games/crosswords/review` [GET]
+gets crosswords for ready to review **user needs to be either editor or admin**
+### parameters
+- needs an authorization header
+### response
+- `200` if found
+- `204` if no crosswords in review
+
+## `/games/crosswords/update-status/:id` [PATCH]
+wow update status
+### parameters
+- needs an authorization header
+- needs id of crossword
+### body
+- `status` [required for editors/admins only] either "draft" or "published" 
+### response
+- `200` if status change success
+  - writers changes it to either "draft" or "review"
+  - editors/admins can change to either "draft" "published"
+- `400` if invalid status change
+- `401` invalid perms to change crossword status ( eg. editor tries to edit other editor's crossword )
+- `404` no crossword found
+
+## `/games/crosswords/update-data/:id` [PATCH]
+wow data update
+### parameters 
+- needs an authorization header
+  - only writers can update their own crosswords and no one else ( not even editors or admins )
+- needs id of crossword
+### body
+- `data` same format as `/games/crosswords` [POST]
+### response
+- `200` if success
+- `401` invalid perms to change crossword data ( eg. editor tries to edit other editor's crossword )
+- `404` if crossword not found
+
+## `/games/crosswords/delete/:id` [DELETE]
+wow nuke this crossword :exploding_head:
+### parameters
+- needs an authorization header
+- id of crossword
+### response
+- `204` wow it deleted
+- `401` invalid perms to delete ( eg. editor tries to delete other editor's crossword )
+- `404` if crossword not found
+
+
