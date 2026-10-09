@@ -264,7 +264,7 @@ gets crosswords for ready to review **user needs to be either editor or admin**
 - needs an authorization header
 ### response
 - `200` if found and returns all crosswords ready for review
-- `204` if no crosswords in review
+  - or returns empty list if nothing found
 - `401` if bad token
 
 ## `/games/crosswords/update-status/:id` [PATCH]
