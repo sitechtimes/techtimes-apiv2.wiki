@@ -254,7 +254,7 @@ gets most recent crossword
 ### parameters
 - literally nothing
 ### response
-- `200` if found crossword
+- `200` if found crossword ( also returns crossword )
 - `404` if crossword no found
 - `500` yeah the server fried
 
@@ -263,7 +263,7 @@ gets crosswords for ready to review **user needs to be either editor or admin**
 ### parameters
 - needs an authorization header
 ### response
-- `200` if found
+- `200` if found and returns all crosswords ready for review
 - `204` if no crosswords in review
 
 ## `/games/crosswords/update-status/:id` [PATCH]
@@ -274,7 +274,7 @@ wow update status
 ### body
 - `status` [required for editors/admins only] either "draft" or "published" 
 ### response
-- `200` if status change success
+- `200` if status change success and returns new crossword
   - writers changes it to either "draft" or "review"
   - editors/admins can change to either "draft" "published"
 - `400` if invalid status change
@@ -290,7 +290,7 @@ wow data update
 ### body
 - `data` same format as `/games/crosswords` [POST]
 ### response
-- `200` if success
+- `200` if success and returns crossword
 - `401` invalid perms to change crossword data ( eg. editor tries to edit other editor's crossword )
 - `404` if crossword not found
 
