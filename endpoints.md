@@ -290,9 +290,13 @@ wow data update
   - only writers can update their own crosswords and no one else ( not even editors or admins )
 - needs id of crossword
 ### body
-- `data` same format as `/games/crosswords` [POST]
+**provide at least one of the fields**
+- `gridSize` [optional] same format as `/games/crosswords` [POST]
+- `data` [optional] same format as `/games/crosswords` [POST]
+- `clues` [optional] same format as `/games/crosswords` [POST]
 ### response
 - `200` if success and returns crossword
+- `400` if body doesn't contain anything
 - `401` if bad token
 - `403` invalid perms to change crossword data ( eg. editor tries to edit other editor's crossword )
 - `404` if crossword not found
