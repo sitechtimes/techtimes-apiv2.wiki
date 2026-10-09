@@ -295,7 +295,7 @@ wow data update
 - `404` if crossword not found
 
 ## `/games/crosswords/delete/:id` [DELETE]
-wow nuke this crossword :exploding_head:
+wow nuke this crossword :exploding_head::exploding_head::exploding_head::exploding_head:
 ### parameters
 - needs an authorization header
 - id of crossword
