@@ -265,6 +265,7 @@ gets crosswords for ready to review **user needs to be either editor or admin**
 ### response
 - `200` if found and returns all crosswords ready for review
 - `204` if no crosswords in review
+- `401` if bad token
 
 ## `/games/crosswords/update-status/:id` [PATCH]
 wow update status
@@ -278,7 +279,8 @@ wow update status
   - writers changes it to either "draft" or "review"
   - editors/admins can change to either "draft" "published"
 - `400` if invalid status change
-- `401` invalid perms to change crossword status ( eg. editor tries to edit other editor's crossword )
+- `401` if bad token
+- `403` invalid perms to change crossword status ( eg. editor tries to edit other editor's crossword )
 - `404` no crossword found
 
 ## `/games/crosswords/update-data/:id` [PATCH]
@@ -291,7 +293,8 @@ wow data update
 - `data` same format as `/games/crosswords` [POST]
 ### response
 - `200` if success and returns crossword
-- `401` invalid perms to change crossword data ( eg. editor tries to edit other editor's crossword )
+- `401` if bad token
+- `403` invalid perms to change crossword data ( eg. editor tries to edit other editor's crossword )
 - `404` if crossword not found
 
 ## `/games/crosswords/delete/:id` [DELETE]
@@ -301,7 +304,8 @@ wow nuke this crossword :exploding_head::exploding_head::exploding_head::explodi
 - id of crossword
 ### response
 - `204` wow it deleted
-- `401` invalid perms to delete ( eg. editor tries to delete other editor's crossword )
+- `401` if bad token
+- `403` invalid perms to delete ( eg. editor tries to delete other editor's crossword )
 - `404` if crossword not found
 
 
